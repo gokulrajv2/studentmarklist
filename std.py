@@ -1,59 +1,72 @@
+"""Student Grade Management System.
+
+Calculates totals, averages, grades, and pass/fail status for five subjects.
+"""
+SUBJECTS = ("Python", "Artificial Intelligence", "Machine Learning", "Excel", "Data Analysis")
+PASS_MARK = 35
 
 
-print("================================")
-print("   STUDENT GRADE MANAGEMENT")
-print("================================")
+def read_mark(subject):
+    """Read and validate a mark between 0 and 100."""
+    while True:
+        try:
+            mark = float(input(f"{subject}: "))
+            if 0 <= mark <= 100:
+                return mark
+            print("Please enter a mark from 0 to 100.")
+        except ValueError:
+            print("Invalid input. Please enter a number.")
 
-name = input("Enter Student Name: ")
-roll_no = input("Enter Roll Number: ")
 
-print("\nEnter Marks (out of 100)")
+def get_grade(average):
+    """Return a letter grade based on the average."""
+    if average >= 90:
+        return "A+"
+    if average >= 80:
+        return "A"
+    if average >= 70:
+        return "B"
+    if average >= 60:
+        return "C"
+    if average >= 50:
+        return "D"
+    return "F"
 
-python = float(input("Python: "))
-ai = float(input("Artificial Intelligence: "))
-ml = float(input("Machine Learning: "))
-excel = float(input("Excel: "))
-data_analysis = float(input("Data Analysis: "))
 
-marks = [python, ai, ml, excel, data_analysis]
+def main():
+    print("=" * 40)
+    print("       STUDENT GRADE MANAGEMENT")
+    print("=" * 40)
 
-total = sum(marks)
-average = total / len(marks)
+    name = input("Enter student name: ").strip()
+    while not name:
+        print("Name cannot be empty.")
+        name = input("Enter student name: ").strip()
 
-# Calculate grade
-if average >= 90:
-    grade = "A+"
-elif average >= 80:
-    grade = "A"
-elif average >= 70:
-    grade = "B"
-elif average >= 60:
-    grade = "C"
-elif average >= 50:
-    grade = "D"
-else:
-    grade = "F"
+    roll_no = input("Enter roll number: ").strip()
 
-if all(mark >= 35 for mark in marks):
-    result = "PASS"
-else:
-    result = "FAIL"
+    print("\nEnter marks out of 100:")
+    marks = {subject: read_mark(subject) for subject in SUBJECTS}
 
-print("\n================================")
-print("       STUDENT REPORT")
-print("================================")
+    total = sum(marks.values())
+    average = total / len(SUBJECTS)
+    grade = get_grade(average)
+    result = "PASS" if all(mark >= PASS_MARK for mark in marks.values()) else "FAIL"
 
-print("Student Name:", name)
-print("Roll Number:", roll_no)
-print("Python Marks:", python)
-print("AI Marks:", ai)
-print("ML Marks:", ml)
-print("Excel Marks:", excel)
-print("Data Analysis Marks:", data_analysis)
+    print("\n" + "=" * 40)
+    print("             STUDENT REPORT")
+    print("=" * 40)
+    print(f"Student Name : {name}")
+    print(f"Roll Number  : {roll_no or 'Not provided'}")
+    for subject, mark in marks.items():
+        print(f"{subject:<24}: {mark:>6.1f}")
+    print("-" * 40)
+    print(f"Total Marks  : {total:.1f} / 500")
+    print(f"Average      : {average:.2f}%")
+    print(f"Grade        : {grade}")
+    print(f"Result       : {result}")
+    print("=" * 40)
 
-print("--------------------------------")
-print("Total Marks:", total, "/ 500")
-print("Average:", round(average, 2), "%")
-print("Grade:", grade)
-print("Result:", result)
-print("================================")
+
+if __name__ == "__main__":
+    main()
